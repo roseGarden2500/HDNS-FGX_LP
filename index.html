@@ -33,6 +33,15 @@
             line-height: 1.6;
         }
 
+        code {
+            background-color: rgba(15, 23, 42, 0.85);
+            color: var(--accent);
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 0.9em;
+        }
+
         header {
             max-width: 1200px;
             margin: 0 auto;
@@ -116,7 +125,7 @@
 
         .app-screenshot {
             width: 100%;
-            max-width: 460px; /* 少しサイズをコンパクトに調整 */
+            max-width: 460px;
             height: auto;
             border-radius: 12px;
             border: 1px solid #334155;
@@ -343,42 +352,70 @@
         .steps-container h3 {
             font-size: 1.4rem;
             color: var(--accent);
-            margin-bottom: 1.5rem;
+            margin-bottom: 0.8rem;
             text-align: center;
         }
 
-        .step-list {
+        .steps-intro {
+            text-align: center;
+            color: var(--text-sub);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+        }
+
+        .usage-list {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            grid-template-columns: 1fr;
             gap: 1.2rem;
             list-style: none;
         }
 
-        .step-item {
+        .usage-item {
             background-color: #0f172a;
             border: 1px solid #334155;
-            border-radius: 8px;
-            padding: 1.2rem;
-            position: relative;
+            border-radius: 10px;
+            padding: 1.4rem 1.5rem;
         }
 
-        .step-num {
-            display: inline-block;
-            background-color: var(--primary);
-            color: white;
-            font-weight: bold;
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            text-align: center;
-            line-height: 24px;
-            font-size: 0.85rem;
+        .usage-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
             margin-bottom: 0.6rem;
         }
 
-        .step-item p {
+        .step-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background-color: var(--primary);
+            color: white;
+            font-weight: bold;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            font-size: 0.85rem;
+        }
+
+        .usage-title {
+            font-size: 1.05rem;
+            font-weight: bold;
+            color: var(--text-main);
+        }
+
+        .usage-item p {
             color: var(--text-sub);
-            font-size: 0.9rem;
+            font-size: 0.93rem;
+            line-height: 1.65;
+            margin-left: 2.4rem;
+        }
+
+        .usage-note {
+            display: block;
+            margin-top: 0.4rem;
+            font-size: 0.86rem;
+            color: #cbd5e1;
         }
 
         .faq-section {
@@ -477,6 +514,7 @@
         @media (max-width: 768px) {
             .hero h1 { font-size: 2.2rem; }
             .hero p { font-size: 1rem; }
+            .usage-item p { margin-left: 0; margin-top: 0.5rem; }
         }
     </style>
 </head>
@@ -487,7 +525,7 @@
             <img src="HDNS-FGX-ICON.png" alt="HDNS-FGX Icon" class="logo-icon">
             <div class="logo">HDNS-FGX</div>
         </div>
-        <a href="https://github.com/roseGarden2500/HDNS-FGX_LP/releases/download/v1.0.1/HDNS-FGX_v1.0.1.zip" class="cta-btn" style="padding: 0.5rem 1.2rem; font-size: 0.9rem;">ダウンロード</a>
+        <a href="https://github.com/roseGarden2500/HDNS-FGX_LP/releases/download/v1.0.2/HDNS-FGX_v1.0.2.zip" class="cta-btn" style="padding: 0.5rem 1.2rem; font-size: 0.9rem;">ダウンロード</a>
     </header>
 
     <!-- 1. ヒーローセクション（ファーストビュー） -->
@@ -495,7 +533,7 @@
         <div class="hero-text">
             <h1>我が家のネットワークを、<br>自分の手で安全かつ快適に。</h1>
             <p>LAN内をスキャンして稼働中の機器を一覧として表示、ホスト名を付けてアクセスできるようになります。また、公知の広告・マルウェアサイトや自身で登録したブラックリストのDNS参照をブロックできます。さらに、他の機器とLAN内だけでのテキスト共有も可能です。</p>
-            <a href="https://github.com/roseGarden2500/HDNS-FGX_LP/releases/download/v1.0.1/HDNS-FGX_v1.0.1.zip" class="cta-btn">最新版をダウンロード（無料）</a>
+            <a href="https://github.com/roseGarden2500/HDNS-FGX_LP/releases/download/v1.0.2/HDNS-FGX_v1.0.2.zip" class="cta-btn">最新版をダウンロード（無料）</a>
         </div>
         <div class="hero-image-wrapper">
             <img src="HDNS-FGX-Open.png" alt="HDNS-FGX アプリ起動画面" class="app-screenshot">
@@ -550,7 +588,7 @@
         <div class="feature-card">
             <div class="feature-icon">⚙️</div>
             <h3>ユーザーカスタムブラックリスト</h3>
-            <p>「🛡️ BL編集」ボタンから `custom_blacklist.txt` をワンタッチで編集。個別にブロックしたいドメインを自由に追加して完全遮断できます。</p>
+            <p>「🛡️ BL編集」ボタンから <code>custom_blacklist.txt</code> をワンタッチで編集。個別にブロックしたいドメインを自由に追加して完全遮断できます。</p>
         </div>
         <div class="feature-card">
             <div class="feature-icon">🔒</div>
@@ -576,38 +614,66 @@
         <div class="guide-grid">
             <div class="guide-card">
                 <h3>📦 インストール方法</h3>
-                <p>ダウンロードした ZIP ファイルを任意のフォルダに解凍します。<br>フォルダ内の <strong>`HDNS-FGX.exe`</strong> を右クリックし、<strong>「管理者として実行」</strong>で起動してください。（※ポート53番を使用するため管理者権限が必要です）</p>
+                <p>ダウンロードした ZIP ファイルを任意のフォルダに解凍します。<br>フォルダ内の <strong><code>HDNS-FGX.exe</code></strong> を右クリックし、<strong>「管理者として実行」</strong>で起動してください。（※ポート53番を使用するため管理者権限が必要です）</p>
             </div>
             <div class="guide-card">
                 <h3>🚀 基本のセットアップ</h3>
-                <p>1. 上部ボタンで<strong>「ローカルDNS起動」</strong>を行います。<br>2. 続いて<strong>「ローカルDNSを適用」</strong>をクリックすると、優先DNSが `127.0.0.1` に切り替わりブロックが有効になります。</p>
+                <p>1. 上部ボタンで<strong>「ローカルDNS起動」</strong>を行います。<br>2. 続いて<strong>「ローカルDNSを適用」</strong>をクリックすると、優先DNSが <code>127.0.0.1</code> に切り替わりブロックが有効になります。戻すときは<strong>「設定解除」</strong>を押してください。</p>
             </div>
         </div>
 
         <div class="steps-container">
             <h3>📖 主な使い方</h3>
-            <ul class="step-list">
-                <li class="step-item">
-                    <span class="step-num">1</span>
-                    <p>「ネットワークをスキャン」でLAN内機器を一覧化</p>
+            <p class="steps-intro">起動後は画面上部のボタンや一覧の操作だけで、ネットワーク管理と保護をすぐに始められます。</p>
+            <ol class="usage-list">
+                <li class="usage-item">
+                    <div class="usage-header">
+                        <span class="step-num">1</span>
+                        <span class="usage-title">LAN内機器のスキャンとアクセス</span>
+                    </div>
+                    <p>
+                        <strong>「ネットワークをスキャン」</strong>をクリックすると、LAN内に接続されている機器のIPアドレス・メーカー・MACアドレスが一覧表示されます。各行のアクションボタンから、機器のWeb管理画面をブラウザで開いたり、NASなどの共有フォルダをエクスプローラで開いたりできます。
+                    </p>
                 </li>
-                <li class="step-item">
-                    <span class="step-num">2</span>
-                    <p>必要に応じてデバイスに分かりやすいカスタムホスト名を設定</p>
+                <li class="usage-item">
+                    <div class="usage-header">
+                        <span class="step-num">2</span>
+                        <span class="usage-title">カスタムホスト名の設定</span>
+                    </div>
+                    <p>
+                        一覧から機器を選択し、下部の「ホスト名編集」欄に <code>nas01.home</code> のような分かりやすい名前を入力して<strong>「この設定を保存」</strong>を押します。IPアドレスを覚えなくても名前で管理・識別しやすくなります。
+                    </p>
                 </li>
-                <li class="step-item">
-                    <span class="step-num">3</span>
-                    <p>広告ブロックやセキュリティフィルターの有効化・遮断モード選択</p>
+                <li class="usage-item">
+                    <div class="usage-header">
+                        <span class="step-num">3</span>
+                        <span class="usage-title">広告・セキュリティフィルターの切り替え</span>
+                    </div>
+                    <p>
+                        「広告ブロック有効」「セキュリティフィルター有効」のチェックボックスで防御のON/OFFを切り替えられます。遮断モードは通信を <code>0.0.0.0</code> へ落とす<strong>「完全遮断 (0.0.0.0)」</strong>と、記録のみ行う<strong>「検知・アラートのみ」</strong>から選択可能です。
+                    </p>
                 </li>
-                <li class="step-item">
-                    <span class="step-num">4</span>
-                    <p>「🛡️ BL編集」から独自のドメインをブラックリストに追加</p>
+                <li class="usage-item">
+                    <div class="usage-header">
+                        <span class="step-num">4</span>
+                        <span class="usage-title">カスタムブラックリストの追加とログ確認</span>
+                    </div>
+                    <p>
+                        <strong>「📝 ログを開く」</strong>で通信状況を確認し、個別に止めたいドメインがあれば<strong>「🛡️ BL編集」</strong>から <code>custom_blacklist.txt</code> に1行ずつ追記して保存します。
+                        <span class="usage-note">※ブラックリスト変更後は、設定を反映させるため「ローカルDNS停止」→「ローカルDNS起動」の順に押し直してください。</span>
+                    </p>
                 </li>
-                <li class="step-item">
-                    <span class="step-num">5</span>
-                    <p>「テキスト共有」を活用してLAN内の他端末と素早く情報交換</p>
+                <li class="usage-item">
+                    <div class="usage-header">
+                        <span class="step-num">5</span>
+                        <span class="usage-title">ローカルテキスト共有（ポート8095を利用）</span>
+                    </div>
+                    <p>
+                        同じLAN内のPCやスマートフォン、タブレットのブラウザから <code>http://&lt;HDNS-FGXを起動しているPCのIPアドレス&gt;:8095</code>（例: <code>http://192.168.1.19:8095</code>）にアクセスすると、LAN内限定のテキスト共有画面が開き、URLやメモを手軽にやり取りできます。
+                        <span class="usage-note">※必ず末尾に <code>:8095</code> を付けてアクセスしてください。停止したい場合は「テキスト共有停止」をクリックします。</span>
+                    </p>
                 </li>
-            </ul>
+            </ol>
         </div>
     </section>
 
@@ -620,7 +686,7 @@
             </div>
             <div class="faq-card">
                 <h3>Q. カスタムブラックリストを編集したのにブロックされません。</h3>
-                <p>A. `custom_blacklist.txt` を編集・保存した後は、メモリ上の設定を再読み込みさせるため、アプリの「ローカルDNS停止」→「ローカルDNS起動」の再起動を行ってください。</p>
+                <p>A. <code>custom_blacklist.txt</code> を編集・保存した後は、メモリ上の設定を再読み込みさせるため、アプリの「ローカルDNS停止」→「ローカルDNS起動」の再起動を行ってください。</p>
             </div>
             <div class="faq-card">
                 <h3>Q. 起動時に「Windows によって PC が保護されました」と表示されます。</h3>
